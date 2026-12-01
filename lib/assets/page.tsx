@@ -1,4 +1,5 @@
 import About from "@/components/HeroPage/About";
+import LandscapeBanner from "@/components/HeroPage/LandscapeBanner";
 import Profile from "@/components/Profile/Profile";
 import GithubContribution from "@/components/Profile/GithubContribution";
 import Stack from "@/components/Global/Stack";
@@ -10,6 +11,7 @@ import QuoteSection from "@/components/Quote/QuoteSection";
 import GradualBlur from "@/components/Global/BelowBlur";
 
 const Page = {
+  LandscapeBanner,
   About,
   Profile,
   GithubContribution,
