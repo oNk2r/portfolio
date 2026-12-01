@@ -41,3 +41,7 @@ yarn-error.log*
 next-env.d.ts
 .env*.local
 .env
+
+# next.js generated agent files
+AGENTS.md
+CLAUDE.md
