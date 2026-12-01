@@ -1,6 +1,5 @@
 import ProjectCard from "./ProjectCard";
 import { Project } from "@/lib/data/project";
-import siteConfig from "@/config/site";
 
 const Projects = () => {
   return (
@@ -11,17 +10,18 @@ const Projects = () => {
         </h2>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-        {Project.map((p, i) => {
+        {Project.map((p) => {
           return (
             <ProjectCard
-              key={i}
+              key={p.id}
               name={p.name}
               description={p.description}
               isActive={p.isActive}
               type={p.type}
               projectImage={p.projectImage}
               stack={p.stack}
-              link={p.link || siteConfig.socials.github}
+              link={p.link}
+              github={p.github}
               slug={p.slug}
             />
           );

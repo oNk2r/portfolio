@@ -169,6 +169,7 @@ const components: MDXComponents = {
     [key: string]: unknown;
   }) => (
     <span className="block my-6 overflow-hidden rounded-xl border border-neutral-200 dark:border-neutral-800">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={src}
         alt={alt}

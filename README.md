@@ -5,43 +5,19 @@ A modern, minimalist developer portfolio built with Next.js, TypeScript, Tailwin
 ## Features
 
 - **3D Tilt Avatar:** Interactive perspective tilt on mouse movement with spring physics and dynamic glare.
-- **Command Palette (`Cmd + K`):** Spotlight modal for quick navigation, theme toggling, and actions.
-- **Audio Micro-interactions:** Synthesized tactile sound effects powered by the Web Audio API with a global mute toggle (`M` key).
-- **Projects Showcase:** Responsive project cards with ambient gradient meshes, dot matrix patterns, and browser mockups.
-- **Live Status Indicator:** Real-time availability badge with an interactive popover.
-- **Dynamic Theming:** Dark and light mode support with keyboard shortcut (`Ctrl + D`).
-- **Typography:** Configured with Plus Jakarta Sans and JetBrains Mono.
+- **Command Palette (`Cmd + K` / `Ctrl + K`):** Spotlight modal for quick navigation, project shortcuts, theme toggling, and actions.
+- **Projects Showcase:** Responsive project cards with ambient gradient meshes, dot matrix patterns, browser mockups, and dedicated `/projects/[slug]` detail pages.
+- **Live Status & Chess Stats:** Real-time availability badge and live Chess.com ratings popover.
+- **Dynamic Theming:** Dark and light mode support with keyboard shortcut (`Ctrl + D` / `Cmd + D`).
+- **Easter Egg:** Secret Konami Code arcade overlay (`↑ ↑ ↓ ↓ ← → ← → B A`).
+- **Typography:** Configured with Plus Jakarta Sans, JetBrains Mono, and Instrument Serif.
 
 ## Configuration
 
-Site metadata, navigation, projects, and contact details are centralized in a single configuration file:
+Site metadata, navigation, projects, and contact details are centralized in:
 
-`config/site.ts`
-
-```typescript
-export const siteConfig = {
-  name: "Your Name",
-  handle: "@handle",
-  role: "Full-Stack Engineer",
-  bioSnippet: "Developer",
-  headline: "Building for the web.",
-  location: "Location",
-  timezone: "UTC",
-  timezoneLabel: "UTC",
-  status: {
-    state: "available",
-    label: "Available for opportunities",
-    subtext: "Open to new projects and roles.",
-  },
-  email: "you@example.com",
-  socials: {
-    github: "https://github.com/username",
-    twitter: "https://x.com/username",
-    linkedin: "https://linkedin.com/in/username",
-  },
-  githubUsername: "username",
-};
-```
+- `config/site.ts` — Profile info, bio, availability status, socials, quote, SEO, and OpenGraph settings.
+- `lib/data/project.tsx` — Featured project entries, tech stacks, screenshots, and links.
 
 ## Keyboard Shortcuts
 
@@ -49,8 +25,8 @@ export const siteConfig = {
 | --- | --- |
 | `Cmd + K` / `Ctrl + K` | Open Command Palette |
 | `Ctrl + D` / `Cmd + D` | Toggle Dark / Light Theme |
-| `M` | Toggle Sound Effects (Mute / Unmute) |
 | `ESC` | Close Modals & Popovers |
+| `↑ ↑ ↓ ↓ ← → ← → B A` | Trigger Konami Code Easter Egg |
 
 ## Tech Stack
 

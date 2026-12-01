@@ -8,7 +8,6 @@ import {
   Search,
   Home,
   FolderGit2,
-  Briefcase,
   Code2,
   GraduationCap,
   Sun,
@@ -17,10 +16,12 @@ import {
   Check,
   Download,
   Sparkles,
+  Send,
 } from "lucide-react";
 import { FaGithub, FaTwitter, FaLinkedin } from "react-icons/fa";
 import { SiDiscord, SiChessdotcom } from "react-icons/si";
 import siteConfig from "@/config/site";
+import { Project } from "@/lib/data/project";
 
 interface CommandItem {
   id: string;
@@ -80,6 +81,16 @@ export default function CommandPalette() {
 
   const isDark = resolvedTheme === "dark";
 
+  const scrollToSection = (sectionId: string) => {
+    const el = document.getElementById(sectionId);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth" });
+    } else {
+      router.push(`/#${sectionId}`);
+    }
+    closePalette();
+  };
+
   const commands: CommandItem[] = [
     // Navigation
     {
@@ -99,43 +110,26 @@ export default function CommandPalette() {
       description: "Jump to featured projects showcase",
       category: "Navigation",
       icon: <FolderGit2 size={16} />,
-      action: () => {
-        window.location.hash = "projects";
-        closePalette();
-      },
+      action: () => scrollToSection("projects"),
     },
-    {
-      id: "proj-chattr",
-      title: "Project: Chattr",
-      description: "Real-time WebSocket messaging platform",
-      category: "Navigation",
+    ...Project.map((p) => ({
+      id: `proj-${p.slug}`,
+      title: `Project: ${p.name}`,
+      description: p.type,
+      category: "Navigation" as const,
       icon: <FolderGit2 size={16} />,
       action: () => {
-        window.open("https://github.com/oNk2r/Chattr", "_blank");
+        router.push(`/projects/${p.slug}`);
         closePalette();
       },
-    },
-    {
-      id: "proj-devwrap",
-      title: "Project: devwrap",
-      description: "Developer year-in-review & GitHub stats wrap",
-      category: "Navigation",
-      icon: <FolderGit2 size={16} />,
-      action: () => {
-        window.open("https://github.com/oNk2r/devwrap", "_blank");
-        closePalette();
-      },
-    },
+    })),
     {
       id: "nav-skills",
       title: "Skills & Tech Stack",
       description: "Jump to Full-Stack, Real-time & AI skills",
       category: "Navigation",
       icon: <Code2 size={16} />,
-      action: () => {
-        window.location.hash = "skills";
-        closePalette();
-      },
+      action: () => scrollToSection("skills"),
     },
     {
       id: "nav-education",
@@ -143,10 +137,7 @@ export default function CommandPalette() {
       description: "Walchand Institute of Technology (B.Tech)",
       category: "Navigation",
       icon: <GraduationCap size={16} />,
-      action: () => {
-        window.location.hash = "education";
-        closePalette();
-      },
+      action: () => scrollToSection("education"),
     },
 
     // Actions
@@ -179,19 +170,21 @@ export default function CommandPalette() {
       icon: copiedAction === "url" ? <Check size={16} className="text-emerald-500" /> : <Copy size={16} />,
       action: () => copyToClipboard(siteConfig.url, "url"),
     },
-    {
-      id: "act-resume",
-      title: "Download Resume",
-      description: "Get full CV and experience overview (PDF)",
-      category: "Actions",
-      icon: <Download size={16} />,
-      action: () => {
-        if (siteConfig.resumeUrl) {
-          window.open(siteConfig.resumeUrl, "_blank");
-        }
-        closePalette();
-      },
-    },
+    ...(siteConfig.resumeUrl
+      ? [
+          {
+            id: "act-resume",
+            title: "Download Resume",
+            description: "Get full CV and experience overview (PDF)",
+            category: "Actions" as const,
+            icon: <Download size={16} />,
+            action: () => {
+              window.open(siteConfig.resumeUrl, "_blank");
+              closePalette();
+            },
+          },
+        ]
+      : []),
 
     // Social Links
     {
@@ -237,6 +230,21 @@ export default function CommandPalette() {
             icon: <SiDiscord size={15} className="text-[#5865F2]" />,
             action: () => {
               window.open(siteConfig.socials.discord, "_blank");
+              closePalette();
+            },
+          },
+        ]
+      : []),
+    ...(siteConfig.socials.telegram
+      ? [
+          {
+            id: "soc-telegram",
+            title: "Telegram",
+            description: "Message on Telegram",
+            category: "Social" as const,
+            icon: <Send size={15} className="text-sky-500" />,
+            action: () => {
+              window.open(siteConfig.socials.telegram, "_blank");
               closePalette();
             },
           },

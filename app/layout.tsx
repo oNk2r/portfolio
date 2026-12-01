@@ -26,30 +26,34 @@ const instrumentSerif = Instrument_Serif({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
-  title: "oNk2r",
+  title: `${siteConfig.name} (${siteConfig.handle})`,
   description: siteConfig.headline,
   openGraph: {
-    title: "oNk2r",
+    title: `${siteConfig.name} (${siteConfig.handle})`,
     description: siteConfig.headline,
     url: siteConfig.url,
-    siteName: "oNk2r",
+    siteName: siteConfig.name,
     locale: "en_US",
     type: "website",
-    images: [
-      {
-        url: siteConfig.ogImage || "/og-image.png",
-        width: 878,
-        height: 302,
-        alt: siteConfig.name,
-      },
-    ],
+    ...(siteConfig.ogImage
+      ? {
+          images: [
+            {
+              url: siteConfig.ogImage,
+              width: 1200,
+              height: 630,
+              alt: `${siteConfig.name} — ${siteConfig.role}`,
+            },
+          ],
+        }
+      : {}),
   },
   twitter: {
-    card: "summary_large_image",
-    title: "oNk2r",
+    card: siteConfig.ogImage ? "summary_large_image" : "summary",
+    title: `${siteConfig.name} (${siteConfig.handle})`,
     description: siteConfig.headline,
     creator: siteConfig.handle,
-    images: [siteConfig.ogImage || "/og-image.png"],
+    ...(siteConfig.ogImage ? { images: [siteConfig.ogImage] } : {}),
   },
   robots: {
     index: true,
@@ -83,6 +87,7 @@ const jsonLd = [
       siteConfig.socials.github,
       siteConfig.socials.linkedin,
       siteConfig.socials.twitter,
+      siteConfig.socials.telegram,
       siteConfig.socials.discord,
       siteConfig.socials.chess,
     ].filter(Boolean),

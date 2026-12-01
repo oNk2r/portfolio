@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Project } from "@/lib/data/project";
@@ -54,18 +55,38 @@ const Page = async ({ params }: Props) => {
             </p>
           </div>
 
-          {/* Video Block */}
-          {project.video && (
+          {/* Preview Media: Video or Project Screenshot */}
+          {project.video ? (
             <div className="h-70 m-2 rounded-lg p-2 border border-neutral-200 dark:border-neutral-800">
               <ProjectVideoPlayer src={project.video} />
+            </div>
+          ) : (
+            <div className="m-2 rounded-lg overflow-hidden border border-neutral-200 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-900">
+              <div className="relative aspect-[16/9] w-full">
+                <Image
+                  src={project.projectImage}
+                  alt={project.name}
+                  fill
+                  priority
+                  sizes="(max-width: 768px) 100vw, 672px"
+                  className="object-cover object-top"
+                />
+              </div>
             </div>
           )}
 
           {/* Links Block */}
-          <div className="grid mx-2 my-2 grid-cols-2 divide-x divide-neutral-200 dark:divide-neutral-800 border border-neutral-200 dark:border-neutral-800 rounded-lg overflow-hidden text-sm bg-neutral-50/50 dark:bg-neutral-900/40">
+          <div
+            className={`grid mx-2 my-2 ${
+              project.link && project.link !== project.github
+                ? "grid-cols-2 divide-x divide-neutral-200 dark:divide-neutral-800"
+                : "grid-cols-1"
+            } border border-neutral-200 dark:border-neutral-800 rounded-lg overflow-hidden text-sm bg-neutral-50/50 dark:bg-neutral-900/40`}
+          >
             <Link
               href={project.github || siteConfig.socials.github}
               target="_blank"
+              rel="noopener noreferrer"
               className="flex items-center justify-center gap-1.5 py-2.5 text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800/80 transition-colors cursor-pointer"
             >
               <svg
@@ -76,43 +97,51 @@ const Page = async ({ params }: Props) => {
               >
                 <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
               </svg>
-              Github
+              {project.link && project.link !== project.github ? "Github" : "View on GitHub"}
             </Link>
 
-            {project.isActive && project.link ? (
-              <Link
-                href={project.link}
-                target="_blank"
-                className="flex items-center justify-center gap-1.5 py-2.5 text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800/80 cursor-pointer transition-colors"
-              >
-                <svg
-                  width="15"
-                  height="15"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
+            {project.link && project.link !== project.github && (
+              project.isActive ? (
+                <Link
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-1.5 py-2.5 text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800/80 cursor-pointer transition-colors"
                 >
-                  <circle cx="12" cy="12" r="10" />
-                  <line x1="2" y1="12" x2="22" y2="12" />
-                  <path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z" />
-                </svg>
-                Live Demo
-              </Link>
-            ) : (
-              <span className="flex items-center justify-center gap-1.5 py-2.5 text-neutral-400 dark:text-neutral-600 cursor-not-allowed select-none">
-                In Progress
-              </span>
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <line x1="2" y1="12" x2="22" y2="12" />
+                    <path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z" />
+                  </svg>
+                  Live Demo
+                </Link>
+              ) : (
+                <span className="flex items-center justify-center gap-1.5 py-2.5 text-neutral-400 dark:text-neutral-600 cursor-not-allowed select-none">
+                  In Progress
+                </span>
+              )
             )}
           </div>
 
           <div className="flex items-start mx-5 justify-center flex-col">
             <div className="flex items-center w-full justify-between">
-              <h3 className="text-xl font-sans font-semibold text-neutral-900 dark:text-neutral-100">
-                {project.name}
-              </h3>
+              <div className="flex items-center gap-2.5">
+                <h3 className="text-xl font-sans font-semibold text-neutral-900 dark:text-neutral-100">
+                  {project.name}
+                </h3>
+                <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-400">
+                  {project.type}
+                </span>
+              </div>
               <span
                 className={`text-[11px] flex items-center gap-1 justify-center rounded-full ${
                   project.isActive
@@ -138,8 +167,8 @@ const Page = async ({ params }: Props) => {
               </span>
             </div>
             <div>
-              <p className="text-wrap text-neutral-700 dark:text-neutral-300 py-3">
-                {project.description}
+              <p className="text-wrap font-sans text-sm sm:text-[15px] leading-relaxed text-neutral-700 dark:text-neutral-300 py-3">
+                {project.longDescription || project.description}
               </p>
             </div>
           </div>

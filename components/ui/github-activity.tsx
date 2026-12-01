@@ -6,7 +6,6 @@ import {
   AnimatePresence,
   motion,
   useReducedMotion,
-  type Transition,
 } from "motion/react";
 import { cn } from "@/lib/utils";
 
@@ -27,7 +26,6 @@ export type RepoContribution = {
 
 const DEFAULT_ACCENT = "#747474ff"; 
 const DEFAULT_CELL_SIZE = 11;
-const DEFAULT_LABEL = "Top contributions in:";
 const DEFAULT_MONTHS = 12;
 const WEEKS_PER_MONTH = 365.25 / 12 / 7;
 const STACK_LIMIT = 3;
@@ -44,12 +42,7 @@ const useIsoLayoutEffect =
   typeof window !== "undefined" ? React.useLayoutEffect : React.useEffect;
 
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
-const SPRING = { type: "spring", bounce: 0.2, duration: 0.62 } as const;
-const HEADER_SPRING = { ...SPRING, bounce: 0.45 } as const;
-const ROW_SPRING = { ...SPRING, bounce: 0.26, delay: 0.08 } as const;
-const ROW_OFFSET = 16;
 const CELL_FADE = { duration: 0.2, ease: EASE_OUT } as const;
-const TOOLTIP_FADE = { duration: 0.14, ease: EASE_OUT } as const;
 const TOOLTIP_EDGE = 8;
 const COLUMN_STAGGER = 0.012;
 const LABEL_BLUR = 6;
@@ -483,22 +476,10 @@ const GitHubActivity = ({
   cellSize = DEFAULT_CELL_SIZE,
   months = DEFAULT_MONTHS,
   showMonths = false,
-  label = DEFAULT_LABEL,
-  defaultOpen = false,
-  open: openProp,
-  onOpenChange,
   style,
   ...props
 }: GitHubActivityProps) => {
   const reduceMotion = useReducedMotion();
-  const uid = React.useId();
-  const [openState, setOpenState] = React.useState(defaultOpen);
-
-  const open = openProp ?? openState;
-  const toggle = () => {
-    if (openProp === undefined) setOpenState(!open);
-    onOpenChange?.(!open);
-  };
 
   const needsFetch = !contributionsProp.length || !reposProp.length;
   const fetched = useGitHubUser(needsFetch ? username : undefined);
@@ -513,16 +494,6 @@ const GitHubActivity = ({
   const repos = reposProp.length ? reposProp : (fetched?.repos ?? []);
 
   const scale = React.useMemo(() => toScale(accent), [accent]);
-  const transition = reduceMotion ? { duration: 0 } : SPRING;
-  const headerTransition = reduceMotion ? { duration: 0 } : HEADER_SPRING;
-  const rowTransition = reduceMotion ? { duration: 0 } : ROW_SPRING;
-
-  const kick = reduceMotion ? {} : { x: ROW_OFFSET, y: ROW_OFFSET };
-  const listMotion = {
-    initial: { opacity: 0, ...kick },
-    animate: { opacity: 1, x: 0, y: 0 },
-    exit: { opacity: 0, ...kick },
-  };
 
   const total = React.useMemo(
     () => contributions.reduce((sum, day) => sum + day.count, 0),

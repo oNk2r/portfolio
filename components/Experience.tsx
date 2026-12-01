@@ -244,11 +244,7 @@ const SkillsTooltipRow: React.FC<SkillsTooltipRowProps> = ({ skills }) => {
           aria-label={skill.name}
           className="p-1.5 rounded-md text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 hover:bg-neutral-200/50 dark:hover:bg-neutral-800/60 transition-all duration-150 cursor-pointer flex items-center justify-center hover:scale-115 active:scale-95 outline-none focus-visible:ring-1 focus-visible:ring-neutral-400"
         >
-          {React.isValidElement(skill.icon) ? (
-            skill.icon
-          ) : (
-            <HugeiconsIcon icon={skill.icon as any} size={17} />
-          )}
+          {skill.icon}
         </div>
       ))}
     </div>

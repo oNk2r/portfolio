@@ -4,6 +4,7 @@ export interface SiteConfig {
   handle: string;
   role: string;
   bioSnippet: string;
+  bioRoles?: string[];
   headline: string;
   aboutDetails: {
     intro: string;
@@ -37,7 +38,7 @@ export interface SiteConfig {
     author: string;
   };
   url: string;
-  ogImage: string;
+  ogImage?: string;
   resumeUrl?: string;
 }
 
@@ -46,8 +47,15 @@ export const siteConfig: SiteConfig = {
   handle: "@oNk2r",
   role: "Full-Stack Engineer",
   bioSnippet: "21 • Full-Stack Engineer",
+  bioRoles: [
+    "Full-Stack Engineer",
+    "Freelancer",
+    "Real-Time & AI Builder",
+    "Developer Tools Crafter",
+    "Open Source Tinkerer",
+  ],
 
-  headline: "Building for the web. Curious about everything.",
+  headline: "Building at the intersection of web, AI, and real-time technology.",
 
   aboutDetails: {
     intro:
@@ -92,8 +100,10 @@ export const siteConfig: SiteConfig = {
 
   // SEO & OpenGraph
   url: "https://onk2r.vercel.app",
-  ogImage: "/og-image.png",
-  resumeUrl: "/resume.pdf",
+  // Add an OG image and uncomment below when ready:
+  // ogImage: "/og-image.png",
+  // Add public/resume.pdf and uncomment below when ready:
+  // resumeUrl: "/resume.pdf",
 };
 
 export default siteConfig;

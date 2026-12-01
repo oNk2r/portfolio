@@ -19,7 +19,8 @@ interface ProjectCardProps {
   isActive: boolean;
   projectImage: StaticImageData;
   stack: StackProp[];
-  link: string;
+  link?: string;
+  github?: string;
 }
 
 const PROJECT_THEMES: Record<
@@ -81,18 +82,18 @@ const ProjectCard = ({
   projectImage,
   stack,
   link,
+  github,
 }: ProjectCardProps) => {
   const active = isActive;
   const theme = PROJECT_THEMES[slug.toLowerCase()] || DEFAULT_THEME;
-  const projectUrl = link || `/projects/${slug}`;
+  const projectUrl = `/projects/${slug}`;
+  const externalUrl = link || github;
 
   return (
     <div className="w-full justify-between flex flex-col items-start group bg-transparent cursor-pointer transition-all duration-300">
       {/* Thumbnail with Modern Ambient Backdrop & App Mockup */}
       <Link
         href={projectUrl}
-        target={link ? "_blank" : undefined}
-        rel={link ? "noopener noreferrer" : undefined}
         className="w-full block"
       >
         <div
@@ -155,19 +156,17 @@ const ProjectCard = ({
           <div className="flex items-center gap-2">
             <Link
               href={projectUrl}
-              target={link ? "_blank" : undefined}
-              rel={link ? "noopener noreferrer" : undefined}
               className="text-base sm:text-[17px] relative items-center flex gap-1.5 font-semibold text-neutral-900 dark:text-neutral-100 group-hover:text-neutral-950 dark:group-hover:text-white transition"
             >
               {name}
               <span className="h-0.5 left-0 bottom-0 w-0 transition-all duration-300 group-hover:w-full absolute bg-neutral-900 dark:bg-neutral-100" />
             </Link>
-            {isActive && link ? (
+            {externalUrl ? (
               <a
                 target="_blank"
                 rel="noopener noreferrer"
-                href={link}
-                aria-label={`Open ${name} repository`}
+                href={externalUrl}
+                aria-label={`Open ${name} ${link ? "live site" : "repository"}`}
                 className="text-neutral-400 hover:text-neutral-800 dark:hover:text-neutral-200 transition"
               >
                 <HugeiconsIcon icon={Link01Icon} size={15} />
@@ -234,8 +233,6 @@ const ProjectCard = ({
         {/* Action Link */}
         <Link
           href={projectUrl}
-          target={link ? "_blank" : undefined}
-          rel={link ? "noopener noreferrer" : undefined}
           className="flex items-center gap-1 text-xs font-medium text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100 transition group/btn"
         >
           <span>View Project</span>

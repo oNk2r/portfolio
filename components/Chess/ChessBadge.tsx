@@ -26,7 +26,6 @@ export default function ChessBadge() {
 
   const [stats, setStats] = useState<ChessStatsData | null>(null);
   const [isOpen, setIsOpen] = useState(false);
-  const [loading, setLoading] = useState(true);
   const containerRef = useRef<HTMLDivElement>(null);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -34,32 +33,30 @@ export default function ChessBadge() {
     let isMounted = true;
     const cacheKey = `chess_stats_${username}`;
 
-    try {
-      const cached = sessionStorage.getItem(cacheKey);
-      if (cached) {
-        setStats(JSON.parse(cached));
-        setLoading(false);
-        return;
-      }
-    } catch {}
+    async function loadStats() {
+      try {
+        const cached = sessionStorage.getItem(cacheKey);
+        if (cached) {
+          const parsed = JSON.parse(cached) as ChessStatsData;
+          if (isMounted) setStats(parsed);
+          return;
+        }
+      } catch {}
 
-    fetch(`https://api.chess.com/pub/player/${username}/stats`)
-      .then((res) => {
+      try {
+        const res = await fetch(`https://api.chess.com/pub/player/${username}/stats`);
         if (!res.ok) throw new Error("Stats not found");
-        return res.json();
-      })
-      .then((data: ChessStatsData) => {
+        const data = (await res.json()) as ChessStatsData;
         if (isMounted) {
           setStats(data);
-          setLoading(false);
           try {
             sessionStorage.setItem(cacheKey, JSON.stringify(data));
           } catch {}
         }
-      })
-      .catch(() => {
-        if (isMounted) setLoading(false);
-      });
+      } catch {}
+    }
+
+    void loadStats();
 
     return () => {
       isMounted = false;

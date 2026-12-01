@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import displayPicture from "@/public/profile.jpg";
 import { getCalApi } from "@calcom/embed-react";
 import siteConfig from "@/config/site";
@@ -9,6 +10,21 @@ import TiltAvatar from "./TiltAvatar";
 
 const Profile = () => {
   const [currentTime, setCurrentTime] = useState("");
+  const [roleIndex, setRoleIndex] = useState(0);
+  const reduceMotion = useReducedMotion();
+
+  const roles =
+    siteConfig.bioRoles && siteConfig.bioRoles.length > 0
+      ? siteConfig.bioRoles
+      : [siteConfig.role];
+
+  useEffect(() => {
+    if (roles.length <= 1) return;
+    const id = setInterval(() => {
+      setRoleIndex((prev) => (prev + 1) % roles.length);
+    }, 2600);
+    return () => clearInterval(id);
+  }, [roles.length]);
 
   const avatarUrl = siteConfig.githubUsername
     ? `https://github.com/${siteConfig.githubUsername}.png`
@@ -63,9 +79,31 @@ const Profile = () => {
             <p className="text-2xl sm:text-[26px] font-Neue font-semibold text-neutral-900 dark:text-neutral-100 tracking-tight leading-tight">
               {siteConfig.name}
             </p>
-            <p className="text-[13px] sm:text-[14px] text-neutral-500 dark:text-neutral-400 mt-1 transition-opacity duration-300">
-              {siteConfig.bioSnippet}
-            </p>
+            <div className="flex items-center gap-1.5 text-[13px] sm:text-[14px] text-neutral-500 dark:text-neutral-400 mt-1 min-h-[21px]">
+              <span className="shrink-0">21 •</span>
+              <div className="relative overflow-hidden inline-flex items-center">
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.span
+                    key={roles[roleIndex]}
+                    initial={
+                      reduceMotion
+                        ? { opacity: 1 }
+                        : { opacity: 0, y: 6, filter: "blur(3px)" }
+                    }
+                    animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                    exit={
+                      reduceMotion
+                        ? { opacity: 0 }
+                        : { opacity: 0, y: -6, filter: "blur(3px)" }
+                    }
+                    transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                    className="inline-block whitespace-nowrap"
+                  >
+                    {roles[roleIndex]}
+                  </motion.span>
+                </AnimatePresence>
+              </div>
+            </div>
           </div>
         </div>
 

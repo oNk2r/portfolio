@@ -19,12 +19,11 @@ interface ProjectCardProps {
   description: string;
   isActive: boolean;
   projectImage: StaticImageData;
-  link: string;
-  video?: any;
+  link?: string;
+  video?: string;
   longDescription?: string;
   github?: string;
   stack: StackProp[];
-  users?: string;
 }
 
 interface StackProp {
@@ -40,6 +39,8 @@ export const Project: ProjectCardProps[] = [
     type: "Real-Time Chat",
     description:
       "A fast, responsive real-time messaging platform featuring instant communication, room management, and WebSocket streaming.",
+    longDescription:
+      "Chattr is a full-stack real-time messaging application built with React, Node.js, Express, Socket.io, and MongoDB. It supports instant bidirectional messaging, room management, and low-latency WebSocket event streaming.",
     isActive: true,
     projectImage: projectImages.chattr,
     stack: [
@@ -63,7 +64,6 @@ export const Project: ProjectCardProps[] = [
       { icon: <SiMongodb size={17} color="#47A248" />, label: "MongoDB" },
     ],
     github: "https://github.com/oNk2r/Chattr",
-    link: "https://github.com/oNk2r/Chattr",
   },
   {
     id: 2,
@@ -72,6 +72,8 @@ export const Project: ProjectCardProps[] = [
     type: "Developer Tool",
     description:
       "Personalized developer activity summary and insights engine, transforming repository milestones and commit velocity into a shareable wrap.",
+    longDescription:
+      "devwrap turns your GitHub activity into a personalized, shareable year-in-review wrap. Built with React, Node.js, Tailwind CSS, and the GitHub REST API to analyze repository milestones, languages, and commit velocity.",
     isActive: true,
     projectImage: projectImages.devwrap,
     stack: [
@@ -87,6 +89,5 @@ export const Project: ProjectCardProps[] = [
       { icon: <Globe size={17} className="text-[#38BDF8]" />, label: "REST API" },
     ],
     github: "https://github.com/oNk2r/devwrap",
-    link: "https://github.com/oNk2r/devwrap",
   },
 ];

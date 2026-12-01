@@ -1,50 +1,89 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
+import { useReducedMotion } from "motion/react";
+import { Volume2, VolumeX } from "lucide-react";
 
 interface LandscapeBannerProps {
-  gifSrc?: string;
+  src?: string;
   fallbackSrc?: string;
   alt?: string;
   className?: string;
 }
 
 export default function LandscapeBanner({
-  gifSrc = "/banner.gif",
+  src = "/banner.mp4",
   fallbackSrc = "/banner-fallback.jpg",
-  alt = "Scenic pixel-art landscape banner",
+  alt = "Featured video banner",
   className = "",
 }: LandscapeBannerProps) {
-  const [imgSrc, setImgSrc] = useState(gifSrc);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [isMuted, setIsMuted] = useState(true);
+  const [hasError, setHasError] = useState(false);
+  const reduceMotion = useReducedMotion();
+
+  const toggleMute = () => {
+    const nextMuted = !isMuted;
+    setIsMuted(nextMuted);
+
+    const video = videoRef.current;
+    if (video) {
+      video.muted = nextMuted;
+      if (!nextMuted && video.paused) {
+        void video.play().catch(() => {});
+      }
+    }
+  };
 
   return (
-    <div
-      className={`w-full max-w-2xl mx-auto mt-5 sm:mt-6 select-none ${className}`}
-      aria-hidden="true"
-    >
-      <div className="relative w-full h-[135px] sm:h-[185px] md:h-[215px] rounded-[12px] sm:rounded-[14px] overflow-hidden border border-neutral-200/70 dark:border-neutral-800/80 bg-neutral-900/80 shadow-xs">
-        <picture className="w-full h-full block">
-          {/* Static fallback for users with reduced motion preferences */}
-          <source
-            srcSet={fallbackSrc}
-            media="(prefers-reduced-motion: reduce)"
-          />
-          {/* Animated Pixel-Art Landscape Banner */}
+    <div className={`w-full max-w-2xl mx-auto mt-5 sm:mt-6 select-none ${className}`}>
+      <div className="relative w-full h-[155px] sm:h-[205px] md:h-[235px] rounded-[12px] sm:rounded-[14px] overflow-hidden border border-neutral-200/70 dark:border-neutral-800/80 bg-neutral-900/90 shadow-xs">
+        {hasError || reduceMotion ? (
+          // eslint-disable-next-line @next/next/no-img-element
           <img
-            src={imgSrc}
+            src={fallbackSrc}
             alt={alt}
-            onError={() => {
-              // Gracefully fall back to static image if GIF is not yet present
-              if (imgSrc !== fallbackSrc) {
-                setImgSrc(fallbackSrc);
-              }
-            }}
-            loading="eager"
-            decoding="async"
-            className="w-full h-full object-cover object-center pointer-events-none transition-opacity duration-300"
-            style={{ imageRendering: "auto" }}
+            className="w-full h-full object-cover object-center pointer-events-none"
           />
-        </picture>
+        ) : (
+          <video
+            ref={videoRef}
+            src={src}
+            poster={fallbackSrc}
+            autoPlay
+            loop
+            muted={isMuted}
+            playsInline
+            preload="auto"
+            aria-label={alt}
+            onError={() => setHasError(true)}
+            className="w-full h-full object-cover object-center pointer-events-none"
+          />
+        )}
+
+        {/* Mute / Unmute Control */}
+        {!hasError && !reduceMotion && (
+          <button
+            type="button"
+            onClick={toggleMute}
+            aria-label={isMuted ? "Unmute banner video" : "Mute banner video"}
+            aria-pressed={!isMuted}
+            title={isMuted ? "Unmute" : "Mute"}
+            className="absolute bottom-2.5 right-2.5 z-20 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-black/55 hover:bg-black/75 text-white/90 hover:text-white border border-white/15 backdrop-blur-md transition-all duration-150 cursor-pointer active:scale-95 outline-none focus-visible:ring-2 focus-visible:ring-white/50 shadow-sm"
+          >
+            {isMuted ? (
+              <>
+                <VolumeX className="size-3.5 shrink-0" />
+                <span className="text-[11px] font-mono leading-none">Unmute</span>
+              </>
+            ) : (
+              <>
+                <Volume2 className="size-3.5 shrink-0 text-emerald-400" />
+                <span className="text-[11px] font-mono leading-none">Mute</span>
+              </>
+            )}
+          </button>
+        )}
       </div>
     </div>
   );
