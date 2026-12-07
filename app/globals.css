@@ -94,6 +94,28 @@ body {
   }
 }
 
+@keyframes festiveTwinkle {
+  0%, 100% {
+    opacity: 1;
+    filter: brightness(1.1);
+  }
+  50% {
+    opacity: 0.42;
+    filter: brightness(0.75);
+  }
+}
+
+.festive-bulb {
+  animation: festiveTwinkle var(--twinkle-duration, 2.6s) ease-in-out infinite;
+  animation-delay: var(--twinkle-delay, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .festive-bulb {
+    animation: none;
+  }
+}
+
 @layer base {
   ::view-transition-group(root) {
     animation-timing-function: var(--expo-out);

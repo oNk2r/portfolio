@@ -16,7 +16,7 @@ const NAVBAR = () => {
   ];
 
   return (
-    <header className="w-full text-xs sm:text-[14px] font-sans mx-auto flex items-center mt-6 sm:mt-8 justify-between max-w-2xl">
+    <header className="w-full text-xs sm:text-[14px] font-sans mx-auto flex items-center mt-7 sm:mt-9 justify-between max-w-2xl">
       {/* Left: Command Palette trigger */}
       <div className="shrink-0">
         <CommandPalette />
