@@ -22,6 +22,7 @@ import { FaGithub, FaTwitter, FaLinkedin } from "react-icons/fa";
 import { SiDiscord, SiChessdotcom } from "react-icons/si";
 import siteConfig from "@/config/site";
 import { Project } from "@/lib/data/project";
+import { resolveDiscordSocial } from "@/lib/utils";
 
 interface CommandItem {
   id: string;
@@ -221,19 +222,38 @@ export default function CommandPalette() {
       },
     },
     ...(siteConfig.socials.discord
-      ? [
-          {
-            id: "soc-discord",
-            title: "Discord Profile",
-            description: "Chat & connect on Discord",
-            category: "Social" as const,
-            icon: <SiDiscord size={15} className="text-[#5865F2]" />,
-            action: () => {
-              window.open(siteConfig.socials.discord, "_blank");
-              closePalette();
+      ? (() => {
+          const discordInfo = resolveDiscordSocial(siteConfig.socials.discord);
+          return [
+            {
+              id: "soc-discord",
+              title:
+                copiedAction === "discord"
+                  ? `Copied ${discordInfo.handle}!`
+                  : discordInfo.isDirectLink
+                    ? "Discord Profile"
+                    : `Discord (${discordInfo.handle})`,
+              description: discordInfo.isDirectLink
+                ? "Chat & connect on Discord"
+                : "Copy Discord username to clipboard",
+              category: "Social" as const,
+              icon:
+                copiedAction === "discord" ? (
+                  <Check size={15} className="text-emerald-500" />
+                ) : (
+                  <SiDiscord size={15} className="text-[#5865F2]" />
+                ),
+              action: () => {
+                if (discordInfo.isDirectLink && discordInfo.href) {
+                  window.open(discordInfo.href, "_blank");
+                  closePalette();
+                } else if (discordInfo.handle) {
+                  copyToClipboard(discordInfo.handle, "discord");
+                }
+              },
             },
-          },
-        ]
+          ];
+        })()
       : []),
     ...(siteConfig.socials.telegram
       ? [

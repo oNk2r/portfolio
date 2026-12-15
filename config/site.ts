@@ -82,7 +82,7 @@ export const siteConfig: SiteConfig = {
     github: "https://github.com/oNk2r",
     twitter: "https://x.com/oNk2r",
     linkedin: "https://www.linkedin.com/in/onkar-tulshigar",
-    telegram: "https://t.me/oNk2r",
+    telegram: "https://t.me/oNk5r",
     discord: "https://discord.com/users/oskarr.exe",
     chess: "https://www.chess.com/member/onk2rx",
   },
@@ -99,7 +99,7 @@ export const siteConfig: SiteConfig = {
   },
 
   // SEO & OpenGraph
-  url: "https://onk2r.vercel.app",
+  url: "https://onkarx.me",
   // Add an OG image and uncomment below when ready:
   // ogImage: "/og-image.png",
   // Add public/resume.pdf and uncomment below when ready:

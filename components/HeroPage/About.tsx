@@ -1,13 +1,25 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import siteConfig from "@/config/site";
-import { Mail, ArrowUpRight, Send } from "lucide-react";
+import { Mail, ArrowUpRight, Send, Check, Copy } from "lucide-react";
 import { FaGithub, FaXTwitter, FaLinkedin } from "react-icons/fa6";
 import { SiDiscord } from "react-icons/si";
 import ChessBadge from "@/components/Chess/ChessBadge";
+import { resolveDiscordSocial } from "@/lib/utils";
 
 const About = () => {
+  const [discordCopied, setDiscordCopied] = useState(false);
+  const discordInfo = resolveDiscordSocial(siteConfig.socials.discord);
+
+  const handleCopyDiscord = () => {
+    if (!discordInfo.handle) return;
+    navigator.clipboard.writeText(discordInfo.handle);
+    setDiscordCopied(true);
+    setTimeout(() => setDiscordCopied(false), 2000);
+  };
+
   return (
     <section className="w-full max-w-2xl mx-auto mt-5 text-neutral-600 dark:text-neutral-400 font-sans">
       {/* Site Headline */}
@@ -56,18 +68,34 @@ const About = () => {
           </Link>
         )}
 
-        {siteConfig.socials.discord && (
-          <Link
-            href={siteConfig.socials.discord}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-neutral-100 dark:bg-neutral-900 hover:bg-neutral-200 dark:hover:bg-neutral-800 text-neutral-800 dark:text-neutral-200 font-medium transition group"
-          >
-            <SiDiscord className="size-3.5 text-[#5865F2]" />
-            <span>Discord</span>
-            <ArrowUpRight className="size-3 text-neutral-400 group-hover:text-neutral-700 dark:group-hover:text-neutral-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-          </Link>
-        )}
+        {siteConfig.socials.discord &&
+          (discordInfo.isDirectLink && discordInfo.href ? (
+            <Link
+              href={discordInfo.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-neutral-100 dark:bg-neutral-900 hover:bg-neutral-200 dark:hover:bg-neutral-800 text-neutral-800 dark:text-neutral-200 font-medium transition group"
+            >
+              <SiDiscord className="size-3.5 text-[#5865F2]" />
+              <span>Discord</span>
+              <ArrowUpRight className="size-3 text-neutral-400 group-hover:text-neutral-700 dark:group-hover:text-neutral-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            </Link>
+          ) : (
+            <button
+              type="button"
+              onClick={handleCopyDiscord}
+              title={`Copy Discord username: ${discordInfo.handle}`}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-neutral-100 dark:bg-neutral-900 hover:bg-neutral-200 dark:hover:bg-neutral-800 text-neutral-800 dark:text-neutral-200 font-medium transition group cursor-pointer"
+            >
+              <SiDiscord className="size-3.5 text-[#5865F2]" />
+              <span>{discordCopied ? `Copied ${discordInfo.handle}` : "Discord"}</span>
+              {discordCopied ? (
+                <Check className="size-3 text-emerald-500" />
+              ) : (
+                <Copy className="size-3 text-neutral-400 group-hover:text-neutral-700 dark:group-hover:text-neutral-200 transition-colors" />
+              )}
+            </button>
+          ))}
 
         {siteConfig.socials.telegram && (
           <Link

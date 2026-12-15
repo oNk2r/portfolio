@@ -4,6 +4,7 @@ import "./globals.css";
 import Provider from "@/app/Provider";
 import siteConfig from "@/config/site";
 import KonamiCode from "@/components/EasterEgg/KonamiCode";
+import { resolveDiscordSocial } from "@/lib/utils";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-sans",
@@ -88,7 +89,7 @@ const jsonLd = [
       siteConfig.socials.linkedin,
       siteConfig.socials.twitter,
       siteConfig.socials.telegram,
-      siteConfig.socials.discord,
+      resolveDiscordSocial(siteConfig.socials.discord).href,
       siteConfig.socials.chess,
     ].filter(Boolean),
     knowsAbout: ["Next.js", "React", "TypeScript", "JavaScript", "Node.js", "Design Systems"],
