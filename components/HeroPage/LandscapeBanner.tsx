@@ -37,7 +37,8 @@ export default function LandscapeBanner({
 
   return (
     <div className={`w-full max-w-2xl mx-auto mt-5 sm:mt-6 select-none ${className}`}>
-      <div className="relative w-full h-[155px] sm:h-[205px] md:h-[235px] rounded-[12px] sm:rounded-[14px] overflow-hidden border border-neutral-200/70 dark:border-neutral-800/80 bg-neutral-900/90 shadow-xs">
+      <div className="p-1.5 border border-dashed border-neutral-300 dark:border-neutral-800">
+        <div className="relative w-full h-[155px] sm:h-[205px] md:h-[235px] rounded-[2px] overflow-hidden bg-neutral-900/90">
         {hasError || reduceMotion ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -69,7 +70,7 @@ export default function LandscapeBanner({
             aria-label={isMuted ? "Unmute banner video" : "Mute banner video"}
             aria-pressed={!isMuted}
             title={isMuted ? "Unmute" : "Mute"}
-            className="absolute bottom-2.5 right-2.5 z-20 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-black/55 hover:bg-black/75 text-white/90 hover:text-white border border-white/15 backdrop-blur-md transition-all duration-150 cursor-pointer active:scale-95 outline-none focus-visible:ring-2 focus-visible:ring-white/50 shadow-sm"
+            className="absolute bottom-2.5 right-2.5 z-20 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[2px] bg-black/65 hover:bg-black/85 text-white/90 hover:text-white border border-dashed border-white/25 backdrop-blur-md transition-all duration-150 cursor-pointer active:scale-95 outline-none focus-visible:ring-2 focus-visible:ring-white/50"
           >
             {isMuted ? (
               <>
@@ -84,6 +85,7 @@ export default function LandscapeBanner({
             )}
           </button>
         )}
+        </div>
       </div>
     </div>
   );

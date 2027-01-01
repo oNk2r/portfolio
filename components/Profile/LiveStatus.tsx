@@ -85,7 +85,7 @@ export default function LiveStatus() {
         onClick={() => setIsOpen((prev) => !prev)}
         aria-expanded={isOpen}
         aria-label="View live status details"
-        className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-neutral-100/90 dark:bg-neutral-900/80 border border-neutral-200 dark:border-neutral-800 text-[11px] font-mono cursor-pointer transition-all duration-200 hover:border-emerald-500/50 hover:bg-emerald-500/5 dark:hover:bg-emerald-500/10 select-none outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/30"
+        className="inline-flex items-center gap-2 px-2.5 py-1 rounded-[2px] bg-neutral-100/80 dark:bg-neutral-900/80 border border-dashed border-neutral-300 dark:border-neutral-800 text-[11px] font-mono cursor-pointer transition-all duration-200 hover:border-emerald-500/60 hover:bg-emerald-500/5 dark:hover:bg-emerald-500/10 select-none outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/30"
       >
         <span className="relative flex h-2 w-2">
           <span

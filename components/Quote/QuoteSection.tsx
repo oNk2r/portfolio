@@ -2,28 +2,51 @@ import siteConfig from "@/config/site";
 
 const QuoteSection = () => {
   return (
-    <div className="w-full max-w-2xl mx-auto font-sans tracking-tight py-4">
-      <div className="w-full flex items-center justify-center">
-        <div className="w-full">
-          <div className="relative bg-neutral-50/50 dark:bg-neutral-900/40 border border-neutral-200/80 dark:border-neutral-800 rounded-xl w-full px-5 sm:px-9 pt-6 sm:pt-8 pb-5 sm:pb-7 overflow-hidden">
-            {/* Faded background quote mark */}
-            <span className="absolute leading-1 tracking-[-2rem] z-12 font-extrabold left-0 -top-4 text-[90px] sm:text-[120px] text-neutral-200 dark:text-neutral-800 select-none pointer-events-none">
-              ,, 
-            </span>
+    <section className="w-full max-w-2xl mx-auto py-6 select-none">
+      <div className="relative border border-dashed border-neutral-300 dark:border-neutral-800 bg-neutral-100/40 dark:bg-neutral-900/40 bg-clip-padding px-5 sm:px-8 py-7 sm:py-9 text-center">
+        {/* Corner brackets aligned flush on the dashed border */}
+        <span
+          aria-hidden="true"
+          style={{ top: -1, left: -1 }}
+          className="pointer-events-none absolute h-2.5 w-2.5 border-t border-l border-neutral-500 dark:border-neutral-400"
+        />
+        <span
+          aria-hidden="true"
+          style={{ top: -1, right: -1 }}
+          className="pointer-events-none absolute h-2.5 w-2.5 border-t border-r border-neutral-500 dark:border-neutral-400"
+        />
+        <span
+          aria-hidden="true"
+          style={{ bottom: -1, left: -1 }}
+          className="pointer-events-none absolute h-2.5 w-2.5 border-b border-l border-neutral-500 dark:border-neutral-400"
+        />
+        <span
+          aria-hidden="true"
+          style={{ bottom: -1, right: -1 }}
+          className="pointer-events-none absolute h-2.5 w-2.5 border-b border-r border-neutral-500 dark:border-neutral-400"
+        />
 
-            {/* Quote text */}
-            <p className="relative pl-4 sm:pl-8 italic font-bold font-sans text-lg sm:text-2xl z-12 text-neutral-800 dark:text-neutral-200 tracking-wide mb-4 sm:mb-5">
-              &ldquo;{siteConfig.quote.text}&rdquo;
-            </p>
+        {/* Faint dot-matrix texture clipped inside border */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 overflow-hidden bg-[radial-gradient(#737373_1px,transparent_1px)] [background-size:16px_16px] opacity-15"
+        />
 
-            {/* Author */}
-            <p className="text-right text-xs sm:text-[13px] text-neutral-500 z-12 dark:text-neutral-400 tracking-wide not-italic">
-              — {siteConfig.quote.author}
-            </p>
-          </div>
-        </div>
+        {/* File label */}
+        <span className="relative z-10 inline-block mb-3 font-mono text-[10.5px] tracking-wider text-neutral-400 dark:text-neutral-500">
+          quote.txt
+        </span>
+
+        <blockquote className="relative z-10 space-y-2.5">
+          <p className="font-sans italic text-[16.5px] sm:text-[19px] font-normal tracking-tight text-neutral-800 dark:text-neutral-200 leading-relaxed">
+            &ldquo;{siteConfig.quote.text}&rdquo;
+          </p>
+          <footer className="font-mono text-[11px] text-neutral-500 dark:text-neutral-400 tracking-wide">
+            — {siteConfig.quote.author}
+          </footer>
+        </blockquote>
       </div>
-    </div>
+    </section>
   );
 };
 

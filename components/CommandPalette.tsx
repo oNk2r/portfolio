@@ -337,13 +337,14 @@ export default function CommandPalette() {
         onClick={() => {
           setIsOpen(true);
         }}
-        className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 text-xs text-neutral-500 dark:text-neutral-400 bg-neutral-100/80 dark:bg-neutral-900/80 hover:bg-neutral-200/80 dark:hover:bg-neutral-800/80 border border-neutral-200 dark:border-neutral-800 rounded-md transition-colors cursor-pointer"
+        className="hidden sm:inline-flex items-center gap-2 px-2.5 py-1 text-xs text-neutral-500 dark:text-neutral-400 bg-neutral-100/80 dark:bg-neutral-900/80 bg-clip-padding hover:bg-neutral-200/70 dark:hover:bg-neutral-800/80 border border-dashed border-neutral-300 dark:border-neutral-800 hover:border-neutral-500 dark:hover:border-neutral-600 rounded-[2px] transition-colors cursor-pointer"
         aria-label="Open Command Palette"
       >
         <Search size={13} />
         <span>Search</span>
-        <kbd className="px-1 text-[10px] font-mono bg-white dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 rounded shadow-xs">
-          ⌘K
+        <kbd className="inline-flex items-center gap-0.5 px-1.5 py-0.5 text-[10px] leading-none font-mono text-neutral-600 dark:text-neutral-300 bg-white dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 rounded-[2px]">
+          <span>⌘</span>
+          <span>K</span>
         </kbd>
       </button>
 
@@ -352,7 +353,7 @@ export default function CommandPalette() {
         onClick={() => {
           setIsOpen(true);
         }}
-        className="sm:hidden inline-flex items-center justify-center p-1.5 text-neutral-500 dark:text-neutral-400 bg-neutral-100/80 dark:bg-neutral-900/80 hover:bg-neutral-200/80 dark:hover:bg-neutral-800/80 border border-neutral-200 dark:border-neutral-800 rounded-md transition-colors cursor-pointer"
+        className="sm:hidden inline-flex items-center justify-center p-1.5 text-neutral-500 dark:text-neutral-400 bg-neutral-100/80 dark:bg-neutral-900/80 bg-clip-padding hover:bg-neutral-200/70 dark:hover:bg-neutral-800/80 border border-dashed border-neutral-300 dark:border-neutral-800 rounded-[2px] transition-colors cursor-pointer"
         aria-label="Open Command Palette"
       >
         <Search size={14} />

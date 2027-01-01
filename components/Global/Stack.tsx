@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { useReducedMotion } from "motion/react";
 import {
   SiReact,
   SiNodedotjs,
@@ -17,166 +18,151 @@ import {
   SiGithub,
 } from "react-icons/si";
 import { Globe, Radio, Bot, DatabaseZap } from "lucide-react";
+import SectionBadge from "@/components/ui/section-badge";
 
 interface SkillItem {
   name: string;
   icon: React.ReactNode;
 }
 
-interface SkillCategory {
-  title: string;
-  skills: SkillItem[];
-}
-
-const SKILL_CATEGORIES: SkillCategory[] = [
+const ROW_ONE_SKILLS: SkillItem[] = [
+  { name: "React", icon: <SiReact className="text-[#61DAFB]" size={16} /> },
+  { name: "Node.js", icon: <SiNodedotjs className="text-[#5FA04E]" size={16} /> },
   {
-    title: "Full-stack",
-    skills: [
-      {
-        name: "React",
-        icon: <SiReact className="text-[#61DAFB]" size={14} />,
-      },
-      {
-        name: "Node.js",
-        icon: <SiNodedotjs className="text-[#5FA04E]" size={14} />,
-      },
-      {
-        name: "Express",
-        icon: (
-          <SiExpress className="text-neutral-900 dark:text-white" size={14} />
-        ),
-      },
-      {
-        name: "FastAPI",
-        icon: <SiFastapi className="text-[#009688]" size={14} />,
-      },
-      {
-        name: "REST APIs",
-        icon: <Globe className="text-[#38BDF8]" size={14} />,
-      },
-    ],
+    name: "Express",
+    icon: <SiExpress className="text-neutral-900 dark:text-white" size={16} />,
+  },
+  { name: "FastAPI", icon: <SiFastapi className="text-[#009688]" size={16} /> },
+  { name: "REST APIs", icon: <Globe className="text-[#38BDF8]" size={16} /> },
+  {
+    name: "Socket.io",
+    icon: (
+      <SiSocketdotio
+        className="text-neutral-800 dark:text-neutral-200"
+        size={16}
+      />
+    ),
   },
   {
-    title: "Real-time",
-    skills: [
-      {
-        name: "Socket.io",
-        icon: (
-          <SiSocketdotio
-            className="text-neutral-800 dark:text-neutral-200"
-            size={14}
-          />
-        ),
-      },
-      {
-        name: "Server-Sent Events",
-        icon: <Radio className="text-[#F59E0B]" size={14} />,
-      },
-    ],
+    name: "Server-Sent Events",
+    icon: <Radio className="text-[#F59E0B]" size={16} />,
   },
   {
-    title: "AI engineering",
-    skills: [
-      {
-        name: "Gemini",
-        icon: <SiGooglegemini className="text-[#8E75FF]" size={14} />,
-      },
-      {
-        name: "LLM integration",
-        icon: <Bot className="text-[#10B981]" size={14} />,
-      },
-      {
-        name: "RAG",
-        icon: <DatabaseZap className="text-[#06B6D4]" size={14} />,
-      },
-      {
-        name: "LangChain",
-        icon: (
-          <SiLangchain
-            className="text-neutral-800 dark:text-neutral-200"
-            size={14}
-          />
-        ),
-      },
-    ],
+    name: "Gemini",
+    icon: <SiGooglegemini className="text-[#8E75FF]" size={16} />,
   },
   {
-    title: "Databases",
-    skills: [
-      {
-        name: "MongoDB",
-        icon: <SiMongodb className="text-[#47A248]" size={14} />,
-      },
-      {
-        name: "PostgreSQL",
-        icon: <SiPostgresql className="text-[#4169E1]" size={14} />,
-      },
-      {
-        name: "SQLite",
-        icon: <SiSqlite className="text-[#003B57]" size={14} />,
-      },
-    ],
-  },
-  {
-    title: "Developer tools",
-    skills: [
-      {
-        name: "GitHub API",
-        icon: (
-          <SiGithub className="text-neutral-900 dark:text-white" size={14} />
-        ),
-      },
-      {
-        name: "Docker",
-        icon: <SiDocker className="text-[#2496ED]" size={14} />,
-      },
-      {
-        name: "Postman",
-        icon: <SiPostman className="text-[#FF6C37]" size={14} />,
-      },
-    ],
+    name: "LLM integration",
+    icon: <Bot className="text-[#10B981]" size={16} />,
   },
 ];
 
+const ROW_TWO_SKILLS: SkillItem[] = [
+  { name: "RAG", icon: <DatabaseZap className="text-[#06B6D4]" size={16} /> },
+  {
+    name: "LangChain",
+    icon: (
+      <SiLangchain
+        className="text-neutral-800 dark:text-neutral-200"
+        size={16}
+      />
+    ),
+  },
+  {
+    name: "MongoDB",
+    icon: <SiMongodb className="text-[#47A248]" size={16} />,
+  },
+  {
+    name: "PostgreSQL",
+    icon: <SiPostgresql className="text-[#4169E1]" size={16} />,
+  },
+  {
+    name: "SQLite",
+    icon: (
+      <SiSqlite className="text-[#3B82F6] dark:text-[#60A5FA]" size={16} />
+    ),
+  },
+  {
+    name: "GitHub API",
+    icon: <SiGithub className="text-neutral-900 dark:text-white" size={16} />,
+  },
+  { name: "Docker", icon: <SiDocker className="text-[#2496ED]" size={16} /> },
+  {
+    name: "Postman",
+    icon: <SiPostman className="text-[#FF6C37]" size={16} />,
+  },
+];
+
+const SkillBadge = ({ skill }: { skill: SkillItem }) => (
+  <div className="inline-flex items-center gap-2 shrink-0 px-3.5 text-[13.5px] font-medium text-neutral-700 dark:text-neutral-200 hover:text-neutral-950 dark:hover:text-white transition-colors select-none cursor-default">
+    <span className="shrink-0 flex items-center justify-center">
+      {skill.icon}
+    </span>
+    <span className="whitespace-nowrap">{skill.name}</span>
+  </div>
+);
+
 const Stack = () => {
+  const reduceMotion = useReducedMotion();
+
   return (
-    <section id="skills" className="w-full max-w-2xl mx-auto py-6 font-sans scroll-mt-8">
-      {/* Section Header */}
-      <div className="flex items-baseline justify-between mb-4">
-        <h2 className="text-[13px] font-medium text-neutral-500 dark:text-neutral-400">
-          # Skills
-        </h2>
+    <section
+      id="skills"
+      className="w-full max-w-2xl mx-auto py-7 font-sans scroll-mt-8"
+    >
+      <div className="mb-4">
+        <SectionBadge>My Skills</SectionBadge>
       </div>
 
-      {/* Categorized Skills Grid */}
-      <div className="flex flex-col gap-3.5">
-        {SKILL_CATEGORIES.map((category) => (
-          <div
-            key={category.title}
-            className="flex flex-col sm:flex-row sm:items-center justify-between py-1 border-b border-neutral-100 dark:border-neutral-900/60 pb-3"
-          >
-            {/* Category Label */}
-            <span className="text-[12.5px] font-mono text-neutral-400 dark:text-neutral-500 mb-1.5 sm:mb-0 sm:w-36 shrink-0 select-none">
-              {category.title}
-            </span>
-
-            {/* Skills Pills */}
-            <div className="flex flex-wrap gap-1.5 flex-1 justify-start sm:justify-end">
-              {category.skills.map((skill) => (
+      {reduceMotion ? (
+        <div className="border border-dashed border-neutral-300 dark:border-neutral-800 px-4 py-5 flex flex-wrap gap-y-4 gap-x-2">
+          {[...ROW_ONE_SKILLS, ...ROW_TWO_SKILLS].map((skill) => (
+            <SkillBadge key={skill.name} skill={skill} />
+          ))}
+        </div>
+      ) : (
+        <div className="marquee-container relative overflow-hidden py-3 space-y-5 marquee-mask">
+          {/* Row 1 — scrolling left */}
+          <div className="overflow-hidden">
+            <div
+              className="marquee-track-left"
+              style={{ "--marquee-duration": "30s" } as React.CSSProperties}
+            >
+              {[0, 1].map((dup) => (
                 <div
-                  key={skill.name}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-mono bg-neutral-50 dark:bg-neutral-900/50 border border-neutral-200/80 dark:border-neutral-800 text-neutral-700 dark:text-neutral-300 hover:border-neutral-400 dark:hover:border-neutral-600 hover:bg-neutral-100 dark:hover:bg-neutral-800/80 transition-all cursor-default select-none group"
+                  key={dup}
+                  aria-hidden={dup === 1}
+                  className="flex items-center gap-3 pr-3 shrink-0"
                 >
-                  <span className="shrink-0 transition-transform group-hover:scale-110">
-                    {skill.icon}
-                  </span>
-                  <span>{skill.name}</span>
+                  {ROW_ONE_SKILLS.map((skill) => (
+                    <SkillBadge key={`${dup}-${skill.name}`} skill={skill} />
+                  ))}
                 </div>
               ))}
             </div>
           </div>
-        ))}
-      </div>
+
+          {/* Row 2 — scrolling right */}
+          <div className="overflow-hidden">
+            <div
+              className="marquee-track-right"
+              style={{ "--marquee-duration": "34s" } as React.CSSProperties}
+            >
+              {[0, 1].map((dup) => (
+                <div
+                  key={dup}
+                  aria-hidden={dup === 1}
+                  className="flex items-center gap-3 pr-3 shrink-0"
+                >
+                  {ROW_TWO_SKILLS.map((skill) => (
+                    <SkillBadge key={`${dup}-${skill.name}`} skill={skill} />
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 };

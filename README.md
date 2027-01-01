@@ -9,7 +9,6 @@ A modern, minimalist developer portfolio built with Next.js, TypeScript, Tailwin
 - **Command Palette (`Cmd + K` / `Ctrl + K`):** Spotlight modal for quick navigation, project shortcuts, theme toggling, and actions.
 - **Projects Showcase:** Responsive project cards with ambient gradient meshes, dot matrix patterns, browser mockups, and dedicated `/projects/[slug]` detail pages.
 - **Live Status & Chess Stats:** Real-time availability badge and live Chess.com ratings popover.
-- **Seasonal Effects:** Automatic snowfall, festive string lights, and avatar Santa hat during the holiday window (Dec 1 – Jan 1).
 - **Dynamic Theming:** Dark and light mode support with keyboard shortcut (`Ctrl + D` / `Cmd + D`).
 - **Easter Egg:** Secret Konami Code arcade overlay (`↑ ↑ ↓ ↓ ← → ← → B A`).
 - **Typography:** Configured with Plus Jakarta Sans, JetBrains Mono, and Instrument Serif.

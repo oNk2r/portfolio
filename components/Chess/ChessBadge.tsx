@@ -103,7 +103,7 @@ export default function ChessBadge() {
           href={chessUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-neutral-100 dark:bg-neutral-900 hover:bg-neutral-200 dark:hover:bg-neutral-800 text-neutral-800 dark:text-neutral-200 font-medium text-xs sm:text-[13px] transition group select-none"
+          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[2px] bg-neutral-100/70 dark:bg-neutral-900/60 border border-dashed border-neutral-300 dark:border-neutral-800 hover:border-neutral-500 dark:hover:border-neutral-600 hover:bg-neutral-200/70 dark:hover:bg-neutral-800/80 text-neutral-800 dark:text-neutral-200 font-medium text-xs sm:text-[12.5px] transition group select-none"
         >
           <SiChessdotcom className="size-3.5 text-[#81b64c] shrink-0" />
           <span>Chess</span>

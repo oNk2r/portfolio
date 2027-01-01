@@ -1,15 +1,14 @@
 import ProjectCard from "./ProjectCard";
 import { Project } from "@/lib/data/project";
+import SectionBadge from "@/components/ui/section-badge";
 
 const Projects = () => {
   return (
-    <div id="projects" className="w-full max-w-2xl mx-auto py-6 scroll-mt-8">
-      <div className="flex items-baseline justify-between mb-2">
-        <h2 className="text-[13px] font-medium text-neutral-500 dark:text-neutral-400">
-          # Featured Projects
-        </h2>
+    <section id="projects" className="w-full max-w-2xl mx-auto py-7 scroll-mt-8">
+      <div className="mb-4">
+        <SectionBadge>Featured Projects</SectionBadge>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
         {Project.map((p) => {
           return (
             <ProjectCard
@@ -27,7 +26,7 @@ const Projects = () => {
           );
         })}
       </div>
-    </div>
+    </section>
   );
 };
 

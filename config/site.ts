@@ -95,7 +95,7 @@ export const siteConfig: SiteConfig = {
   // Inspirational Quote
   quote: {
     text: "I am Jack's complete lack of surprise.",
-    author: "Jack (Fight Club 1999)",
+    author: "(Fight Club 1999)",
   },
 
   // SEO & OpenGraph

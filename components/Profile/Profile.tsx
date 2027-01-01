@@ -110,7 +110,7 @@ const Profile = () => {
         {/* Right Badges: Live Status + Local Time Clock */}
         <div className="flex items-center gap-2 shrink-0 flex-wrap sm:flex-nowrap pt-1 w-full sm:w-auto justify-start sm:justify-end">
           <LiveStatus />
-          <span className="font-mono text-[11px] bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-400 px-2.5 py-1 rounded-full shrink-0 select-none">
+          <span className="font-mono text-[11px] bg-neutral-100/80 dark:bg-neutral-900/80 border border-dashed border-neutral-300 dark:border-neutral-800 text-neutral-600 dark:text-neutral-400 px-2.5 py-1 rounded-[2px] shrink-0 select-none tabular-nums">
             {currentTime}
           </span>
         </div>

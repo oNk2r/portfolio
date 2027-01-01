@@ -16,14 +16,14 @@ const NAVBAR = () => {
   ];
 
   return (
-    <header className="w-full text-xs sm:text-[14px] font-sans mx-auto flex items-center mt-7 sm:mt-9 justify-between max-w-2xl">
+    <header className="w-full text-xs sm:text-[13.5px] font-sans mx-auto flex items-center mt-7 sm:mt-9 pb-3 justify-between max-w-2xl border-b border-dashed border-neutral-300 dark:border-neutral-800">
       {/* Left: Command Palette trigger */}
       <div className="shrink-0">
         <CommandPalette />
       </div>
 
       {/* Right: Navigation Links & Controls */}
-      <nav aria-label="Main Navigation" className="flex items-center gap-2 sm:gap-4">
+      <nav aria-label="Main Navigation" className="flex items-center gap-3 sm:gap-4">
         {navItems.map(({ href, label }) => {
           const isActive = href === "/" ? pathname === "/" : false;
 
@@ -43,7 +43,7 @@ const NAVBAR = () => {
           );
         })}
 
-        <div className="flex items-center pl-1 border-l border-neutral-200 dark:border-neutral-800">
+        <div className="flex items-center pl-2 border-l border-dashed border-neutral-300 dark:border-neutral-800">
           <ThemeToggle />
         </div>
       </nav>

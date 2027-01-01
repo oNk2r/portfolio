@@ -3,51 +3,15 @@
 import React, { useRef, useState } from "react";
 import Image, { StaticImageData } from "next/image";
 import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
-import { useFestiveWinterSeason } from "@/lib/seasonal";
 
 interface TiltAvatarProps {
   avatarUrl: string | StaticImageData;
   name: string;
 }
 
-const SantaHat = () => (
-  <svg
-    viewBox="0 0 64 56"
-    fill="none"
-    aria-hidden="true"
-    className="w-10 h-9 sm:w-11 sm:h-10 drop-shadow-[0_2px_4px_rgba(0,0,0,0.35)]"
-  >
-    {/* Red Cap Body */}
-    <path
-      d="M12 36C14 19 25 8 41 11C50 12.5 54 19 56 26C49 23 44 25 41 33L12 36Z"
-      fill="#dc2626"
-    />
-    {/* Subtle Cap Highlight */}
-    <path
-      d="M18 33C20 21 28 13 39 14C31 16 24 23 22 33Z"
-      fill="#ef4444"
-      opacity="0.7"
-    />
-    {/* White Pom-Pom */}
-    <circle cx="56" cy="27" r="5.5" fill="#f8fafc" stroke="#e2e8f0" strokeWidth="1" />
-    {/* Fluffy White Brim */}
-    <rect
-      x="7"
-      y="32"
-      width="37"
-      height="10.5"
-      rx="5.25"
-      fill="#f8fafc"
-      stroke="#e2e8f0"
-      strokeWidth="1"
-    />
-  </svg>
-);
-
 export const TiltAvatar: React.FC<TiltAvatarProps> = ({ avatarUrl, name }) => {
   const cardRef = useRef<HTMLDivElement>(null);
   const [isHovered, setIsHovered] = useState(false);
-  const isWinter = useFestiveWinterSeason();
 
   // Raw mouse coordinates relative to card center (-0.5 to 0.5)
   const x = useMotionValue(0);
@@ -120,15 +84,6 @@ export const TiltAvatar: React.FC<TiltAvatarProps> = ({ avatarUrl, name }) => {
         }}
         className="relative w-16 h-16 sm:w-[74px] sm:h-[74px]"
       >
-        {isWinter && (
-          <div
-            style={{ transform: "translateZ(12px)" }}
-            className="absolute -top-4 -right-2.5 sm:-top-[18px] sm:-right-3 rotate-[18deg] pointer-events-none z-30"
-          >
-            <SantaHat />
-          </div>
-        )}
-
         <motion.div
           animate={{
             boxShadow: isHovered

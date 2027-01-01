@@ -7,16 +7,23 @@ export default function GithubContribution() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <div className="w-full overflow-hidden">
-      <div className="flex flex-col mx-auto overflow-hidden w-full max-w-2xl relative flex-1 items-center justify-center bg-transparent">
-        <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-center py-4 px-2 bg-transparent sm:items-start">
-          <GitHubActivity
-            showMonths={true}
-            year={currentYear}
-            username={siteConfig.githubUsername || "oNk2r"}
-          />
-        </main>
+    <section className="w-full max-w-2xl mx-auto py-5 overflow-hidden">
+      <div className="border border-dashed border-neutral-300 dark:border-neutral-800 px-3 sm:px-5 py-4 bg-transparent">
+        <GitHubActivity
+          showMonths={true}
+          showFooter={true}
+          year={currentYear}
+          username={siteConfig.githubUsername || "oNk2r"}
+          accent={[
+            "var(--heat-0)",
+            "var(--heat-1)",
+            "var(--heat-2)",
+            "var(--heat-3)",
+            "var(--heat-4)",
+          ]}
+          className="w-full"
+        />
       </div>
-    </div>
+    </section>
   );
 }

@@ -4,9 +4,16 @@
 @plugin "@tailwindcss/typography";
 
 :root {
-  --background: #ffffff;
+  --background: #fafafa;
   --foreground: #171717;
   --grid-color: #e5e5e5;
+  --surface: #f0f0f2;
+  --dashed-border: #d4d4d8;
+  --heat-0: #e4e4e7;
+  --heat-1: #c4c4cc;
+  --heat-2: #8c8c96;
+  --heat-3: #52525b;
+  --heat-4: #18181b;
   --expo-out: linear(
     0 0%,
     0.1684 2.66%,
@@ -28,9 +35,16 @@
 }
 
 .dark {
-  --background: #09090b;
+  --background: #0a0a0a;
   --foreground: #ededed;
   --grid-color: rgba(255, 255, 255, 0.05);
+  --surface: #121214;
+  --dashed-border: #26262a;
+  --heat-0: #18181b;
+  --heat-1: #323236;
+  --heat-2: #5a5a62;
+  --heat-3: #9e9ea7;
+  --heat-4: #f4f4f5;
 }
 
 @theme inline {
@@ -94,26 +108,63 @@ body {
   }
 }
 
-@keyframes festiveTwinkle {
-  0%, 100% {
-    opacity: 1;
-    filter: brightness(1.18) saturate(1.15);
+@keyframes marqueeLeft {
+  from {
+    transform: translateX(0);
   }
-  50% {
-    opacity: 0.72;
-    filter: brightness(0.88) saturate(0.95);
+  to {
+    transform: translateX(-50%);
   }
 }
 
-.festive-bulb {
-  animation: festiveTwinkle var(--twinkle-duration, 2.6s) ease-in-out infinite;
-  animation-delay: var(--twinkle-delay, 0s);
+@keyframes marqueeRight {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.marquee-track-left {
+  display: flex;
+  width: max-content;
+  animation: marqueeLeft var(--marquee-duration, 32s) linear infinite;
+}
+
+.marquee-track-right {
+  display: flex;
+  width: max-content;
+  animation: marqueeRight var(--marquee-duration, 34s) linear infinite;
+}
+
+.marquee-container:hover .marquee-track-left,
+.marquee-container:hover .marquee-track-right {
+  animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .festive-bulb {
+  .marquee-track-left,
+  .marquee-track-right {
     animation: none;
   }
+}
+
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
 }
 
 @layer base {

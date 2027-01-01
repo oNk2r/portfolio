@@ -374,12 +374,12 @@ const ContributionGrid = ({
       data-slot="github-activity-grid"
       role="img"
       aria-label={label}
-      className="relative"
+      className="relative w-full"
     >
       {showMonths && (
         <motion.div
           className="flex justify-center"
-          style={{ gap, marginBottom: gap }}
+          style={{ gap, marginBottom: gap + 2 }}
           initial={
             reduceMotion
               ? false
@@ -394,11 +394,11 @@ const ContributionGrid = ({
           {toMonthLabels(visible).map((month, index) => (
             <div
               key={index}
-              className="relative h-3 shrink-0"
+              className="relative h-3.5 shrink-0"
               style={{ width: cellSize }}
             >
               {month && (
-                <span className="absolute left-0 top-0 text-[10px] leading-none text-foreground/40">
+                <span className="absolute left-0 top-0 text-[10.5px] font-sans leading-none text-neutral-500 dark:text-neutral-400">
                   {month}
                 </span>
               )}
@@ -418,7 +418,7 @@ const ContributionGrid = ({
               <motion.div
                 key={day.date}
                 onPointerEnter={hover(day)}
-                className="shrink-0 rounded-[3px] bg-foreground/[0.08]"
+                className="shrink-0 rounded-[2px]"
                 style={{ width: cellSize, height: cellSize }}
                 initial={reduceMotion ? false : { opacity: 0, scale: 0.4 }}
                 animate={{ opacity: 1, scale: 1 }}
@@ -428,7 +428,7 @@ const ContributionGrid = ({
                 }}
               >
                 <div
-                  className="h-full w-full rounded-[1px]"
+                  className="h-full w-full rounded-[2px]"
                   style={scale[day.level] ?? scale[0]}
                 />
               </motion.div>
@@ -460,6 +460,7 @@ export type GitHubActivityProps = React.ComponentProps<"div"> & {
   cellSize?: number;
   months?: number;
   showMonths?: boolean;
+  showFooter?: boolean;
   label?: string;
   defaultOpen?: boolean;
   open?: boolean;
@@ -476,6 +477,7 @@ const GitHubActivity = ({
   cellSize = DEFAULT_CELL_SIZE,
   months = DEFAULT_MONTHS,
   showMonths = false,
+  showFooter = false,
   style,
   ...props
 }: GitHubActivityProps) => {
@@ -509,20 +511,22 @@ const GitHubActivity = ({
     Math.ceil(contributions.length / 7),
     weeksFor(months),
   );
-  const width = Math.max(
-    MIN_CARD_WIDTH,
-    columns * (cellSize + gap) - gap + CARD_PADDING,
-  );
+  const width = showFooter
+    ? undefined
+    : Math.max(
+        MIN_CARD_WIDTH,
+        columns * (cellSize + gap) - gap + CARD_PADDING,
+      );
 
   return (
     <div
       data-slot="github-activity"
       className={cn(
         "relative max-w-full bg-transparent dark:bg-transparent",
-        repos.length > 0 && "pb-[6px]",
+        repos.length > 0 && !showFooter && "pb-[6px]",
         className,
       )}
-      style={{ width, ...style }}
+      style={width ? { width, ...style } : style}
       {...props}
     >
       <ContributionGrid
@@ -534,6 +538,32 @@ const GitHubActivity = ({
         label={heading}
         reduceMotion={reduceMotion}
       />
+
+      {showFooter && (
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[12px] text-neutral-500 dark:text-neutral-400">
+          <span className="font-sans">
+            This year, I achieved{" "}
+            <span className="font-mono font-medium text-neutral-900 dark:text-neutral-100 tabular-nums">
+              {total}
+            </span>{" "}
+            {total === 1 ? "contribution" : "contributions"}
+          </span>
+
+          <div className="flex items-center gap-1.5 select-none">
+            <span className="text-[11.5px]">Less</span>
+            <div className="flex items-center gap-1">
+              {LEVELS.map((lvl) => (
+                <span
+                  key={lvl}
+                  className="h-2.5 w-2.5 rounded-[2px] border border-black/5 dark:border-white/5"
+                  style={scale[lvl] ?? scale[0]}
+                />
+              ))}
+            </div>
+            <span className="text-[11.5px]">More</span>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

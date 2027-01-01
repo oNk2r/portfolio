@@ -13,6 +13,7 @@ export default function Home() {
       {/* <Page.Experience /> (Hidden for now) */}
       <Page.Stack />
       <Page.Education />
+      <Page.ContactStrip />
       <Page.QuoteSection />
       <Page.Footer />
     </div>

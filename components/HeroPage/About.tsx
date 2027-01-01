@@ -28,7 +28,7 @@ const About = () => {
       </p>
 
       {/* Interactive Connect Badges */}
-      <div className="mt-3.5 pt-3 flex items-center gap-2.5 flex-wrap text-xs sm:text-[13px] border-t border-neutral-200/60 dark:border-neutral-800/60">
+      <div className="mt-4 pt-3.5 flex items-center gap-2 flex-wrap text-xs sm:text-[12.5px] border-t border-dashed border-neutral-300 dark:border-neutral-800">
         <span className="text-neutral-400 dark:text-neutral-500 font-mono text-[11px] uppercase tracking-wider select-none mr-0.5">
           Connect:
         </span>
@@ -37,7 +37,7 @@ const About = () => {
           href={siteConfig.socials.github}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-neutral-100 dark:bg-neutral-900 hover:bg-neutral-200 dark:hover:bg-neutral-800 text-neutral-800 dark:text-neutral-200 font-medium transition group"
+          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[2px] bg-neutral-100/70 dark:bg-neutral-900/60 border border-dashed border-neutral-300 dark:border-neutral-800 hover:border-neutral-500 dark:hover:border-neutral-600 hover:bg-neutral-200/70 dark:hover:bg-neutral-800/80 text-neutral-800 dark:text-neutral-200 font-medium transition group"
         >
           <FaGithub className="size-3.5 text-neutral-700 dark:text-neutral-300" />
           <span>GitHub</span>
@@ -48,7 +48,7 @@ const About = () => {
           href={siteConfig.socials.twitter}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-neutral-100 dark:bg-neutral-900 hover:bg-neutral-200 dark:hover:bg-neutral-800 text-neutral-800 dark:text-neutral-200 font-medium transition group"
+          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[2px] bg-neutral-100/70 dark:bg-neutral-900/60 border border-dashed border-neutral-300 dark:border-neutral-800 hover:border-neutral-500 dark:hover:border-neutral-600 hover:bg-neutral-200/70 dark:hover:bg-neutral-800/80 text-neutral-800 dark:text-neutral-200 font-medium transition group"
         >
           <FaXTwitter className="size-3.5 text-neutral-700 dark:text-neutral-300" />
           <span>X</span>
@@ -60,7 +60,7 @@ const About = () => {
             href={siteConfig.socials.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-neutral-100 dark:bg-neutral-900 hover:bg-neutral-200 dark:hover:bg-neutral-800 text-neutral-800 dark:text-neutral-200 font-medium transition group"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[2px] bg-neutral-100/70 dark:bg-neutral-900/60 border border-dashed border-neutral-300 dark:border-neutral-800 hover:border-neutral-500 dark:hover:border-neutral-600 hover:bg-neutral-200/70 dark:hover:bg-neutral-800/80 text-neutral-800 dark:text-neutral-200 font-medium transition group"
           >
             <FaLinkedin className="size-3.5 text-neutral-700 dark:text-neutral-300" />
             <span>LinkedIn</span>
@@ -74,7 +74,7 @@ const About = () => {
               href={discordInfo.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-neutral-100 dark:bg-neutral-900 hover:bg-neutral-200 dark:hover:bg-neutral-800 text-neutral-800 dark:text-neutral-200 font-medium transition group"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[2px] bg-neutral-100/70 dark:bg-neutral-900/60 border border-dashed border-neutral-300 dark:border-neutral-800 hover:border-neutral-500 dark:hover:border-neutral-600 hover:bg-neutral-200/70 dark:hover:bg-neutral-800/80 text-neutral-800 dark:text-neutral-200 font-medium transition group"
             >
               <SiDiscord className="size-3.5 text-[#5865F2]" />
               <span>Discord</span>
@@ -85,7 +85,7 @@ const About = () => {
               type="button"
               onClick={handleCopyDiscord}
               title={`Copy Discord username: ${discordInfo.handle}`}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-neutral-100 dark:bg-neutral-900 hover:bg-neutral-200 dark:hover:bg-neutral-800 text-neutral-800 dark:text-neutral-200 font-medium transition group cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[2px] bg-neutral-100/70 dark:bg-neutral-900/60 border border-dashed border-neutral-300 dark:border-neutral-800 hover:border-neutral-500 dark:hover:border-neutral-600 hover:bg-neutral-200/70 dark:hover:bg-neutral-800/80 text-neutral-800 dark:text-neutral-200 font-medium transition group cursor-pointer"
             >
               <SiDiscord className="size-3.5 text-[#5865F2]" />
               <span>{discordCopied ? `Copied ${discordInfo.handle}` : "Discord"}</span>
@@ -102,7 +102,7 @@ const About = () => {
             href={siteConfig.socials.telegram}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-neutral-100 dark:bg-neutral-900 hover:bg-neutral-200 dark:hover:bg-neutral-800 text-neutral-800 dark:text-neutral-200 font-medium transition group"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[2px] bg-neutral-100/70 dark:bg-neutral-900/60 border border-dashed border-neutral-300 dark:border-neutral-800 hover:border-neutral-500 dark:hover:border-neutral-600 hover:bg-neutral-200/70 dark:hover:bg-neutral-800/80 text-neutral-800 dark:text-neutral-200 font-medium transition group"
           >
             <Send className="size-3.5 text-sky-500" />
             <span>Telegram</span>
@@ -115,7 +115,7 @@ const About = () => {
         {siteConfig.email && (
           <Link
             href={`mailto:${siteConfig.email}`}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-neutral-100 dark:bg-neutral-900 hover:bg-neutral-200 dark:hover:bg-neutral-800 text-neutral-800 dark:text-neutral-200 font-medium transition group"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[2px] bg-neutral-100/70 dark:bg-neutral-900/60 border border-dashed border-neutral-300 dark:border-neutral-800 hover:border-neutral-500 dark:hover:border-neutral-600 hover:bg-neutral-200/70 dark:hover:bg-neutral-800/80 text-neutral-800 dark:text-neutral-200 font-medium transition group"
           >
             <Mail className="size-3.5 text-neutral-700 dark:text-neutral-300" />
             <span>Email</span>

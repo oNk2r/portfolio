@@ -8,6 +8,7 @@ import Projects from "@/components/Project/Projects";
 import Education from "@/components/Education";
 import Footer from "@/components/Footer/Footer";
 import QuoteSection from "@/components/Quote/QuoteSection";
+import ContactStrip from "@/components/Contact/ContactStrip";
 import GradualBlur from "@/components/Global/BelowBlur";
 
 const Page = {
@@ -19,6 +20,7 @@ const Page = {
   Experience,
   Projects,
   Education,
+  ContactStrip,
   Footer,
   QuoteSection,
   GradualBlur,

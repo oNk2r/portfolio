@@ -90,14 +90,14 @@ const ProjectCard = ({
   const externalUrl = link || github;
 
   return (
-    <div className="w-full justify-between flex flex-col items-start group bg-transparent cursor-pointer transition-all duration-300">
+    <div className="w-full justify-between flex flex-col items-start group border border-dashed border-neutral-300 dark:border-neutral-800 hover:border-neutral-500 dark:hover:border-neutral-600 p-2.5 bg-transparent cursor-pointer transition-colors duration-300">
       {/* Thumbnail with Modern Ambient Backdrop & App Mockup */}
       <Link
         href={projectUrl}
         className="w-full block"
       >
         <div
-          className={`relative h-44 sm:h-48 w-full rounded-2xl border overflow-hidden transition-all duration-500 shadow-xs group-hover:shadow-lg ${theme.bgGradient} ${theme.cardBorder}`}
+          className={`relative h-44 sm:h-48 w-full rounded-[2px] border border-dashed overflow-hidden transition-all duration-500 ${theme.bgGradient} ${theme.cardBorder}`}
         >
           {/* High-tech dot matrix pattern */}
           <div
@@ -114,7 +114,7 @@ const ProjectCard = ({
 
           {/* Floating Category/Type Pill */}
           <div
-            className={`absolute top-3 left-3 z-10 flex items-center gap-1.5 px-2.5 py-1 rounded-full backdrop-blur-md border text-[11px] font-mono font-medium shadow-xs select-none transition ${theme.badgeStyle}`}
+            className={`absolute top-2.5 left-2.5 z-10 flex items-center gap-1.5 px-2 py-0.5 rounded-[2px] backdrop-blur-md border text-[10.5px] font-mono font-medium select-none transition ${theme.badgeStyle}`}
           >
             <span className="w-1.5 h-1.5 rounded-full bg-current opacity-70" />
             {type}
